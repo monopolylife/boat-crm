@@ -1,0 +1,95 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  name               String?
+  email              String   @unique
+  password           String
+  phone              String?
+  role               String // OWNER, BROKER
+  stripeCustomerId   String?  @unique
+  subscriptionStatus String   @default("INACTIVE") // ACTIVE, INACTIVE, TRIALING, CANCELED, PAST_DUE
+  subscriptionId     String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  boats     Boat[]
+  planLevel String   @default("BASIC") // BASIC, STANDARD, PREMIUM
+  kycStatus String   @default("NOT_VERIFIED") // NOT_VERIFIED, PENDING, VERIFIED, REJECTED
+  Ticket    Ticket[]
+}
+
+model Boat {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  type        String // YACHT, SPEEDBOAT, CATAMARAN, SAILBOAT, OTHER
+  length      Float
+  capacity    Int
+  marina      String
+  city        String
+  description String
+  rules       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  photos       BoatPhoto[]
+  pricing      PricingOption[]
+  availability Availability[]
+
+  ownerNotes            String?
+  weekdayPricingEnabled Boolean @default(false)
+
+  latitude  Float?
+  longitude Float?
+}
+
+model BoatPhoto {
+  id        String   @id @default(cuid())
+  boatId    String
+  boat      Boat     @relation(fields: [boatId], references: [id], onDelete: Cascade)
+  url       String
+  createdAt DateTime @default(now())
+}
+
+model PricingOption {
+  id       String  @id @default(cuid())
+  boatId   String
+  boat     Boat    @relation(fields: [boatId], references: [id], onDelete: Cascade)
+  duration String // e.g., "2h", "4h", "Full Day"
+  price    Float
+  isActive Boolean @default(true)
+}
+
+model Availability {
+  id          String   @id @default(cuid())
+  boatId      String
+  boat        Boat     @relation(fields: [boatId], references: [id], onDelete: Cascade)
+  date        DateTime
+  isAvailable Boolean  @default(true)
+  isBooked    Boolean  @default(false)
+
+  @@unique([boatId, date])
+}
+
+model Ticket {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  subject     String
+  description String
+  status      String   @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED, CLOSED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

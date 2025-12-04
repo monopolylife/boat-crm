@@ -1,0 +1,30 @@
+
+> boat-crm@0.1.0 build
+> next build
+
+   ▲ Next.js 16.0.6 (Turbopack)
+   - Environments: .env
+
+   Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./app/globals.css:1226:20
+Parsing CSS source code failed
+[0m [90m 1224 |[39m }
+ [90m 1225 |[39m [33m.[39m[37m[41m[1m\[22m[49m[39m[[33m--[39mcell[33m-[39msize[37m[41m[1m\[22m[49m[39m[33m:[39m[33m--[39mspacing[37m[41m[1m\[22m[49m[39m([35m8[39m[37m[41m[1m\[22m[49m[39m)[37m[41m[1m\[22m[49m[39m] {
+[31m[1m>[22m[39m[90m 1226 |[39m   [33m--[39mcell[33m-[39msize[33m:[39m [36mvar[39m([33m--[39mspacing([35m8[39m))[33m;[39m
+ [90m      |[39m                    [31m[1m^[22m[39m
+ [90m 1227 |[39m }
+ [90m 1228 |[39m [33m.[39mselection[37m[41m[1m\[22m[49m[39m[33m:[39mbg[33m-[39mprimary [33m*[39m[33m:[39m[33m:[39m[33m-[39mmoz[33m-[39mselection {
+ [90m 1229 |[39m   background[33m-[39mcolor[33m:[39m hsl([36mvar[39m([33m--[39mprimary))[33m;[39m[0m
+
+Unexpected token Function("--spacing")
+
+Import trace:
+  Client Component Browser:
+    ./app/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component]
+
+
+    at <unknown> (./app/globals.css:1226:20)
